@@ -1,0 +1,10 @@
+{
+  "name": "zera",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "server --reload"
+  },
+  "dependencies": {
+    "server": "^4.0.2"
+  }
+}
