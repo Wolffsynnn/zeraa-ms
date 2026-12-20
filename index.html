@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ZERA — Jeux de cartes</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+
+  <!-- ============ 1. ÉCRAN D'INTRO ============ -->
+  <section id="intro-screen" class="screen intro-screen">
+    <div id="cards-background" class="cards-background" aria-hidden="true"></div>
+    <div class="intro-content">
+      <h1 class="game-title">ZERA</h1>
+      <button id="btn-join" class="btn-pill" type="button">Rejoindre le jeu</button>
+    </div>
+  </section>
+
+  <!-- ============ 2. ÉCRAN PSEUDO ============ -->
+  <section id="pseudo-screen" class="screen pseudo-screen hidden">
+    <div class="pseudo-content">
+      <h1 class="pseudo-title">ZERA</h1>
+      <p class="pseudo-subtitle">simple games with no registration required</p>
+
+      <input
+        id="pseudo-input"
+        class="pseudo-input"
+        type="text"
+        maxlength="16"
+        placeholder="Ton pseudo..."
+        autocomplete="off"
+      />
+      <div id="pseudo-error" class="pseudo-error">Choisis un pseudo pour jouer !</div>
+
+      <button id="btn-play" class="btn-pill" type="button">Jouer</button>
+    </div>
+  </section>
+
+  <!-- ============ 3. ÉCRAN SÉLECTION DE JEU ============ -->
+  <section id="select-screen" class="screen select-screen hidden">
+    <div class="select-header">
+      <h2 class="select-title">Sélectionne ton jeu !</h2>
+      <p id="select-subtitle" class="select-subtitle"></p>
+    </div>
+
+    <div id="carousel-stage" class="carousel-stage">
+      <!-- Z-Uno -->
+      <div class="carousel-card" data-index="0" data-game="uno">
+        <div class="preview-area preview-uno">
+          <div class="mini-uno u1"></div>
+          <div class="mini-uno u2"></div>
+          <div class="mini-uno u3"></div>
+        </div>
+        <div class="card-game-name">Z-Uno</div>
+        <div class="card-game-desc">Le classique des cartes colorées</div>
+      </div>
+
+      <!-- Z-Skyjo -->
+      <div class="carousel-card" data-index="1" data-game="skyjo">
+        <div class="preview-area preview-skyjo">
+          <div class="mini-skyjo-card sk-purple">-1</div>
+          <div class="mini-skyjo-card sk-blue">0</div>
+          <div class="mini-skyjo-card sk-green">2</div>
+          <div class="mini-skyjo-card sk-yellow">5</div>
+          <div class="mini-skyjo-card sk-yellow">8</div>
+          <div class="mini-skyjo-card sk-red">12</div>
+        </div>
+        <div class="card-game-name">Z-Skyjo</div>
+        <div class="card-game-desc">Défausse tes cartes, fais les plus bas scores</div>
+      </div>
+
+      <!-- Coming Soon -->
+      <div class="carousel-card" data-index="2" data-game="soon">
+        <div class="preview-area preview-soon">
+          <div class="locked-card l1"></div>
+          <div class="locked-card l2"></div>
+          <div class="locked-card l3"></div>
+          <div class="soon-badge">Bientôt 🔒</div>
+        </div>
+        <div class="card-game-name">Coming Soon</div>
+        <div class="card-game-desc">~ de nouveaux jeux arrivent très bientôt !</div>
+      </div>
+    </div>
+
+    <div class="carousel-controls">
+      <div class="arrows-row">
+        <button id="btn-prev" class="arrow-btn" type="button" aria-label="Précédent">←</button>
+        <button id="btn-next" class="arrow-btn" type="button" aria-label="Suivant">→</button>
+      </div>
+      <div id="nav-bar" class="nav-bar"></div>
+    </div>
+  </section>
+
+  <!-- ============ 4. LOBBY Z-SKYJO ============ -->
+  <section id="skyjo-lobby-screen" class="screen lobby-screen hidden">
+    <div id="skyjo-cards-bg" class="skyjo-cards-bg" aria-hidden="true"></div>
+
+    <button id="btn-back-select" class="back-btn" type="button" aria-label="Retour">
+      <svg viewBox="0 0 40 40" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M23 8 C18 13, 13 17, 9 20 C13 23, 18 27, 23 32" />
+        <path d="M10 20.3 C17 19.8, 24 20.4, 32 19.8" />
+      </svg>
+    </button>
+
+    <header class="lobby-header">
+      <div class="lobby-brand">ZERA</div>
+      <h2 class="lobby-game-title">Z-Skyjo</h2>
+      <p class="lobby-game-desc">Retourne tes cartes, défausse et marque le moins de points possible.</p>
+    </header>
+
+    <main class="lobby-center">
+      <div class="buddy-wrapper">
+        <div class="buddy-sway">
+          <svg class="buddy-svg" viewBox="0 0 200 240" width="190" height="228" fill="none">
+            <path d="M100 24 C126 23, 143 43, 142 68 C141 93, 124 110, 99 110 C75 110, 57 92, 58 67 C59 43, 76 25, 100 24 Z"
+                  fill="#fffdf8" stroke="#222a35" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M92 25 C95 18, 103 18, 107 26" stroke="#222a35" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="84" cy="64" r="4.2" fill="#222a35"/>
+            <circle cx="115" cy="65" r="4.2" fill="#222a35"/>
+            <path d="M86 81 C93 89, 105 89, 113 81" stroke="#222a35" stroke-width="3.8" stroke-linecap="round"/>
+            <ellipse cx="74" cy="75" rx="6" ry="3.5" fill="#f7a8b8" opacity="0.55"/>
+            <ellipse cx="125" cy="76" rx="6" ry="3.5" fill="#f7a8b8" opacity="0.55"/>
+            <path d="M100 110 C99 125, 100 140, 100 156" stroke="#222a35" stroke-width="5" stroke-linecap="round"/>
+            <path d="M100 128 C82 136, 69 151, 65 168" stroke="#222a35" stroke-width="4.6" stroke-linecap="round"/>
+            <path d="M100 128 C118 136, 131 151, 135 168" stroke="#222a35" stroke-width="4.6" stroke-linecap="round"/>
+            <circle cx="64" cy="170" r="4" fill="#fffdf8" stroke="#222a35" stroke-width="3"/>
+            <circle cx="136" cy="170" r="4" fill="#fffdf8" stroke="#222a35" stroke-width="3"/>
+            <path d="M100 156 C94 177, 88 195, 84 214" stroke="#222a35" stroke-width="4.8" stroke-linecap="round"/>
+            <path d="M100 156 C106 177, 112 195, 116 214" stroke="#222a35" stroke-width="4.8" stroke-linecap="round"/>
+            <path d="M84 214 C78 216, 74 218, 72 220" stroke="#222a35" stroke-width="4.4" stroke-linecap="round"/>
+            <path d="M116 214 C122 216, 126 218, 128 220" stroke="#222a35" stroke-width="4.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="buddy-shadow"></div>
+      </div>
+    </main>
+
+    <nav class="lobby-dock" aria-label="Actions Z-Skyjo">
+      <button class="dock-btn" type="button" data-action="create">
+        <span class="dock-icon">
+          <svg viewBox="0 0 36 36" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="5" width="19" height="25" rx="4" transform="rotate(-4 17 17)"/>
+            <path d="M17.5 12 C17.2 15, 17.8 18, 17.2 22"/>
+            <path d="M13.8 17.2 C17 17, 20 17.3, 22 16.9"/>
+          </svg>
+        </span>
+        <span class="dock-label">Créer une partie</span>
+      </button>
+
+      <button class="dock-btn" type="button" data-action="join">
+        <span class="dock-icon">
+          <svg viewBox="0 0 36 36" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 8 C11 14, 11 22, 13 28"/>
+            <path d="M14 18 C19 17.5, 24 18.3, 28 17.8"/>
+            <path d="M23 13 C25 15, 27 17, 29 18 C27 19.3, 25 21, 23 23"/>
+          </svg>
+        </span>
+        <span class="dock-label">Rejoindre une partie</span>
+      </button>
+
+      <button class="dock-btn" type="button" data-action="profile">
+        <span class="dock-icon">
+          <svg viewBox="0 0 36 36" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="13" r="5.2"/>
+            <path d="M8 29 C10 23, 14 21, 18 21 C22 21, 26 23, 28 29"/>
+          </svg>
+        </span>
+        <span class="dock-label">Profil et paramètres</span>
+      </button>
+
+      <button class="dock-btn" type="button" data-action="help">
+        <span class="dock-icon">
+          <svg viewBox="0 0 36 36" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 13 C12 8, 24 8, 24 14 C24 18, 18 19, 18 23"/>
+            <circle cx="18" cy="28" r="1.5" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="dock-label">Aide</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ============ 5. SALLE D'ATTENTE ============ -->
+  <section id="waiting-room-screen" class="screen waiting-screen hidden">
+    <div class="waiting-top">
+      <button id="btn-leave-room" class="back-btn" type="button" aria-label="Quitter la salle">
+        <svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M23 8 C18 13, 13 17, 9 20 C13 23, 18 27, 23 32" />
+          <path d="M10 20.3 C17 19.8, 24 20.4, 32 19.8" />
+        </svg>
+      </button>
+
+      <div class="waiting-room-info">
+        <div class="waiting-room-title-row">
+          <h2 id="waiting-room-name" class="waiting-room-name">Salon</h2>
+          <span id="waiting-room-type" class="type-badge">Fun</span>
+        </div>
+        <div class="waiting-code-row">
+          <span class="waiting-code-label">Code :</span>
+          <span id="waiting-room-code" class="waiting-code">SKY-0000</span>
+          <button id="btn-copy-code" class="copy-btn" type="button">Copier</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="waiting-slots" class="waiting-slots"></div>
+
+    <div class="waiting-bottom">
+      <button id="btn-launch-game" class="btn-pill hidden" type="button">Lancer la partie</button>
+      <div id="waiting-host-note" class="waiting-host-note hidden">
+        En attente du lancement par l'hôte...
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MODALE CRÉER UNE PARTIE ============ -->
+  <div id="modal-create" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" data-close-modal="modal-create" type="button" aria-label="Fermer">✕</button>
+      <h3 class="modal-title">Créer une partie</h3>
+
+      <div class="form-group">
+        <label class="form-label">Visibilité</label>
+        <div class="segmented" id="create-visibility">
+          <button type="button" class="seg-btn active" data-value="public">Publique</button>
+          <button type="button" class="seg-btn" data-value="private">Privé</button>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Joueurs max</label>
+          <div class="stepper" id="create-max-players">
+            <button type="button" class="step-btn" data-step="-1">−</button>
+            <span class="step-val" id="val-max-players">4</span>
+            <button type="button" class="step-btn" data-step="1">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Bots</label>
+          <div class="stepper" id="create-bots">
+            <button type="button" class="step-btn" data-step="-1">−</button>
+            <span class="step-val" id="val-bots">1</span>
+            <button type="button" class="step-btn" data-step="1">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="form-hint" id="create-players-hint">1 humain (toi) + 1 bot · 2/4 places</div>
+
+      <div class="form-group">
+        <label class="form-label">Nom du salon</label>
+        <input id="create-room-name" class="text-input" type="text" maxlength="24" placeholder="Ex : La table du soir" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Type de partie</label>
+        <div class="segmented" id="create-type">
+          <button type="button" class="seg-btn active" data-value="Fun">Fun</button>
+          <button type="button" class="seg-btn" data-value="Sérieux">Sérieux</button>
+        </div>
+      </div>
+
+      <button id="btn-confirm-create" class="btn-pill modal-submit" type="button">Créer la partie</button>
+    </div>
+  </div>
+
+  <!-- ============ MODALE REJOINDRE UNE PARTIE ============ -->
+  <div id="modal-join" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-card-wide">
+      <button class="modal-close" data-close-modal="modal-join" type="button" aria-label="Fermer">✕</button>
+      <h3 class="modal-title">Rejoindre une partie</h3>
+
+      <div class="join-tabs" id="join-tabs">
+        <button type="button" class="join-tab active" data-tab="public">Publique</button>
+        <button type="button" class="join-tab" data-tab="private">Privé</button>
+      </div>
+
+      <div id="join-room-list" class="join-room-list"></div>
+    </div>
+  </div>
+
+  <!-- ============ SOUS-POPUP CODE PRIVÉ ============ -->
+  <div id="modal-private-code" class="modal-overlay modal-overlay-top hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-card-small">
+      <h3 class="modal-title">Code de la salle</h3>
+      <p id="private-code-room-name" class="private-code-room-name"></p>
+      <input id="private-code-input" class="text-input" type="text" maxlength="12" placeholder="Ex : SKY-1234" autocomplete="off" />
+      <div id="private-code-error" class="pseudo-error">Code incorrect, réessaie !</div>
+      <div class="modal-actions-row">
+        <button id="btn-cancel-private-code" class="btn-secondary" type="button">Annuler</button>
+        <button id="btn-validate-private-code" class="btn-pill btn-small" type="button">Valider</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
